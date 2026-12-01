@@ -41,7 +41,7 @@ public class ScoreManager : MonoBehaviour
 
     public void CalculateScore()
     {
-        Debug.Log("I will calculate the score");
+        //Debug.Log("I will calculate the score");
         /*
             Calculo:
             Trilhos = 10 diesel cada
@@ -77,15 +77,15 @@ public class ScoreManager : MonoBehaviour
         {
             case "CollectableResource":
                 collectedResources++;
-                Debug.Log("[ScoreManager] collectedResources: " + collectedResources);
+               // Debug.Log("[ScoreManager] collectedResources: " + collectedResources);
                 break;
             case "CollectableResource2":
                 collectedResources2++;
-                Debug.Log("[ScoreManager] collectedResources2: " + collectedResources2);
+                //Debug.Log("[ScoreManager] collectedResources2: " + collectedResources2);
                 break;
             case "Obstacle":
                 destroyedObstacles++;
-                Debug.Log("[ScoreManager] destroyedObstacles: " + destroyedObstacles);
+                //Debug.Log("[ScoreManager] destroyedObstacles: " + destroyedObstacles);
                 break;
             case "SpecialResource":
                 ValidateSpecialResource(item);

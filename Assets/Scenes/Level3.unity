@@ -2377,6 +2377,7 @@ MonoBehaviour:
   spriteAngleOffset: 0
   speed: 1
   trackIndex: 0
+  IsAtMapEnd: 0
   wagonNumber: 0
 --- !u!61 &726175254
 BoxCollider2D:
@@ -2754,7 +2755,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   winPanel: {fileID: 302198098}
-  losePanel: {fileID: 0}
+  losePanel: {fileID: 1747156460}
   gamePanel: {fileID: 1677712346}
   playerDieselText: {fileID: 1960897338}
   usedTrainTracksText: {fileID: 1291685193}
@@ -3043,6 +3044,18 @@ PrefabInstance:
     - target: {fileID: 1599873661449352565, guid: b3f4b63dc950ff94485ac8b39cbaf2ee, type: 3}
       propertyPath: m_Name
       value: Tunnel_In
+      objectReference: {fileID: 0}
+    - target: {fileID: 1677822046408344066, guid: b3f4b63dc950ff94485ac8b39cbaf2ee, type: 3}
+      propertyPath: TunelOut
+      value: 
+      objectReference: {fileID: 1321552752}
+    - target: {fileID: 2620557250066172384, guid: b3f4b63dc950ff94485ac8b39cbaf2ee, type: 3}
+      propertyPath: m_Radius
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2620557250066172384, guid: b3f4b63dc950ff94485ac8b39cbaf2ee, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6492982684467002233, guid: b3f4b63dc950ff94485ac8b39cbaf2ee, type: 3}
       propertyPath: m_LocalScale.x
@@ -4625,11 +4638,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07923384b16c9624980296778fd6c626, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrainTrackGenerator
-  tilemap: {fileID: 1172674710}
-  layoutGrid: {fileID: 1726282143}
-  mapEnd: {fileID: 1160567166693149856, guid: e2369fec3c21b6245b5543670f29aeca, type: 3}
-  player: {fileID: 52292171177792573, guid: 2c201da25c7313c498a87e08a9747942, type: 3}
-  firstTrack: {fileID: 2843544127461654216, guid: ef915284c65252347a19a2b890f6f80b, type: 3}
 --- !u!4 &1286519981
 Transform:
   m_ObjectHideFlags: 0
@@ -5075,6 +5083,17 @@ RectTransform:
   m_AnchoredPosition: {x: 328.55322, y: 239.39644}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1321552752 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2265775664455882730, guid: c948cc4d2bb20e146a8c83f686440c8f, type: 3}
+  m_PrefabInstance: {fileID: 1697009943}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 478ccd79f9601a44082bbf8513963873, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrainTrack
 --- !u!1 &1360107487
 GameObject:
   m_ObjectHideFlags: 0
@@ -5158,7 +5177,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 748354994}
         m_TargetAssemblyTypeName: GameController, Assembly-CSharp
         m_MethodName: RestartScene
         m_Mode: 1

@@ -6,7 +6,7 @@ public class Bomb : MonoBehaviour
 {
     public TrainTrack target;
     [SerializeField] private ParticleSystem particles;
-    [SerializeField] private float speed = 1f;
+    //[SerializeField] private float speed = 1f;
     [SerializeField] private Sprite crackSprite;
     [SerializeField] private Sprite curveCrackSprite;
     //public Animator animator;
@@ -65,8 +65,9 @@ public class Bomb : MonoBehaviour
             if(Vector3.Distance(target.transform.position, PlayerTrainScript.instance.transform.position)<0.1)
             {
                 AirStrikeSpawner.instance.StopAirstrike();
-                GameController.instance.LoseCondition();            
-                Debug.Log("Loser");
+                GameController.instance.LoseCondition();  
+                PlayerTrainScript.instance.IsAtMapEnd = true;          
+                //Debug.Log("Loser");
             }
             
             

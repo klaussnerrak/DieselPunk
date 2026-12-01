@@ -77,9 +77,13 @@ public class GameController : MonoBehaviour
 
     public void LoseCondition()
     {
+        //Debug.Log("Lose");
         gamePanel.SetActive(false);
         losePanel.SetActive(true); 
+        ScoreManager.instance.CalculateScore();
+        SetGameScore();
         RemoveTrainTracks(); 
+        ShopManager.instance.playerDiesel = ShopManager.instance.playerDiesel + ScoreManager.instance.levelReward;
         AudioManager.instance.PlaySFX("HAHAHA");
     }
 
@@ -95,6 +99,8 @@ public class GameController : MonoBehaviour
     {
         SceneManager.LoadScene("Scenes/Level1");
         ScoreManager.instance.ResetPlayerScore();
+        ShopManager.instance.playerDiesel = 80;
+        
         levelIndex = 1;
     }
 
