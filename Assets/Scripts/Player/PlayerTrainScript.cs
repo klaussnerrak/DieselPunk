@@ -23,6 +23,7 @@ public class PlayerTrainScript : MonoBehaviour
     public int trackIndex = 0;
     //private Vector3 lastDirection;
     bool playerStart = false;
+    public bool IsAtMapEnd = false; 
 
     public int wagonNumber = 0;
 
@@ -89,8 +90,9 @@ public class PlayerTrainScript : MonoBehaviour
 
     private void Waiting()
     {
-        if (playerStart == true || TimerScript.instance.timeCounter <= 1)
+        //IsAtMapEnd = false;
 
+        if (playerStart == true || TimerScript.instance.timeCounter <= 1)
         {
             state = StateMachineType.Moving;
             playerStart = false;            
@@ -113,6 +115,7 @@ public class PlayerTrainScript : MonoBehaviour
             {
                 state = StateMachineType.Finish;
                 TimerScript.instance.pauseTimer = true;
+                IsAtMapEnd = true;
             }
             else if (GridManager.instance.Track[trackIndex - 1] != mapEnd)
                                   
@@ -146,7 +149,7 @@ public class PlayerTrainScript : MonoBehaviour
             GridManager.instance.UpdateMovingTrack(GridManager.instance.Track[trackIndex]);
             
             //transport to Tunnel Out
-            if(GridManager.instance.Track[trackIndex].type == TrackType.TunnelIn)
+            /*if(GridManager.instance.Track[trackIndex].type == TrackType.TunnelIn)
             {
                 
                 for(int index = 0; index<GridManager.instance.TrackTiles.Count; index++)
@@ -160,7 +163,7 @@ public class PlayerTrainScript : MonoBehaviour
                         
                     }                    
                 }
-            }
+            }*/
 
             trackIndex++;
         }
@@ -170,15 +173,20 @@ public class PlayerTrainScript : MonoBehaviour
     {
         if (TimerScript.instance.timeCounter > 1)
         {
+            IsAtMapEnd = true;
             AirStrikeSpawner.instance.StopAirstrike();
             GameController.instance.WinCondition();            
             state = StateMachineType.Waiting;
+            
         }
         else
         {
+            Debug.Log(IsAtMapEnd);
+            IsAtMapEnd = true;
             AirStrikeSpawner.instance.StopAirstrike();
             GameController.instance.LoseCondition();            
             state = StateMachineType.Waiting;
+            
 
         }
     }
@@ -208,11 +216,7 @@ public class PlayerTrainScript : MonoBehaviour
     {
         speed += speedAmount;
         rotationSpeed += speedAmount; 
-    }
- 
-    public bool IsAtMapEnd()
-    {
-        return state == StateMachineType.Finish;
-    }
+    } 
+    
 }
 

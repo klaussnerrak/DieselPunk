@@ -3,60 +3,73 @@ using UnityEngine;
 public class TrainWagonScript : MonoBehaviour
 { 
     [SerializeField] private float followSpeed = 1f;
-    [SerializeField] private float followDistance = 10f; 
+   // [SerializeField] private float followDistance = 10f; 
     [SerializeField] private Transform train;
      [SerializeField] private float rotationSpeed = 5f;
     [SerializeField] private float spriteAngleOffset = 0f;
-    public int wagonIndex;
-
-    
-    private int trackIndex = 0;
-
-
+    public int wagonIndex;    
+    public int trackIndex = 0;
     private bool isFollowing = true;
 
    
-    void LateUpdate()
+    void Update()
     {
-        if (!isFollowing || train == null)
-            return;
+        if (PlayerTrainScript.instance.IsAtMapEnd)
+        {
+            //isFollowing = false;
+            
+            Debug.Log("Destroy");
+            Destroy(gameObject);
+        }
+        
+        /*if (!isFollowing || train == null)
+            return;*/
 
-        trackIndex = PlayerTrainScript.instance.trackIndex - wagonIndex;
+        
         followSpeed = PlayerTrainScript.instance.speed;
 
         if (trackIndex == GridManager.instance.Track.Count-wagonIndex)
         {
             trackIndex--;
+        } else
+            {
+               trackIndex = PlayerTrainScript.instance.trackIndex - wagonIndex;
+            }
+        
+        if(GridManager.instance.Track[PlayerTrainScript.instance.trackIndex-1].type == TrackType.TunnelOut)
+        {
+            transform.position = PlayerTrainScript.instance.transform.position; 
+            trackIndex = PlayerTrainScript.instance.trackIndex;                    
+            
         }
         
-        if(GridManager.instance.Track[trackIndex].type == TrackType.TunnelIn)
-        {
-            
-            for(int index = 0; index<GridManager.instance.TrackTiles.Count; index++)
+            /*  if(trackIndex == PlayerTrainScript.instance.trackIndex)
             {
-                if(GridManager.instance.TrackTiles[index].type == TrackType.TunnelOut)
                 
-                {
-                    trackIndex++;
-                    GridManager.instance.Track.Add(GridManager.instance.TrackTiles[index]);
-                    transform.position = GridManager.instance.Track[trackIndex].transform.position;                   
-                    
-                }                    
             }
-        }
-        else
-        {
+            else
+            {
+               trackIndex = PlayerTrainScript.instance.trackIndex - wagonIndex;
+            }*/
+            
+
             Vector3 targetPosition = GridManager.instance.Track[trackIndex].transform.position;
- 
-            transform.position = Vector3.MoveTowards(transform.position, targetPosition, followSpeed * Time.deltaTime);
+
+            //Debug.Log(trackIndex +" "+ PlayerTrainScript.instance.trackIndex);  
+
+            transform.position = Vector3.MoveTowards(transform.position, targetPosition, followSpeed * Time.deltaTime);        
             RotateTrain();
-        }       
+            float distance = Vector3.Distance(transform.position, targetPosition);      
+        
+
+            /*if (distance < 0.1f)
+            {                
+                trackIndex++;
+            } */ 
+            
+           
  
-        if (PlayerTrainScript.instance != null && PlayerTrainScript.instance.IsAtMapEnd())
-        {
-            isFollowing = false;
-            Destroy(gameObject);
-        }
+        
     } 
 
     public void SetTrain(Transform trainTransform)

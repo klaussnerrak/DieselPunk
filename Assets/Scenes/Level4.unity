@@ -1460,6 +1460,7 @@ MonoBehaviour:
   spriteAngleOffset: 0
   speed: 1
   trackIndex: 0
+  IsAtMapEnd: 0
   wagonNumber: 0
 --- !u!61 &416118306
 BoxCollider2D:
@@ -3401,7 +3402,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   winPanel: {fileID: 857144104}
-  losePanel: {fileID: 0}
+  losePanel: {fileID: 1833858707}
   gamePanel: {fileID: 1412744178}
   playerDieselText: {fileID: 1837268570}
   usedTrainTracksText: {fileID: 786107365}
@@ -3618,7 +3619,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1013690248}
         m_TargetAssemblyTypeName: GameController, Assembly-CSharp
         m_MethodName: RestartScene
         m_Mode: 1

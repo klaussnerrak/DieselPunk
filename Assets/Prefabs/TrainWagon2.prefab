@@ -123,3 +123,4 @@ MonoBehaviour:
   rotationSpeed: 10
   spriteAngleOffset: 0
   wagonIndex: 0
+  trackIndex: 0
