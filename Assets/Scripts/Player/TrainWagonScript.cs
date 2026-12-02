@@ -9,7 +9,10 @@ public class TrainWagonScript : MonoBehaviour
     [SerializeField] private float spriteAngleOffset = 0f;
     public int wagonIndex;    
     public int trackIndex = 0;
-    private bool isFollowing = true;
+    //private bool isFollowing = true;
+
+    private bool trainTunelOut = false; 
+    private int tunelCounter = 0;
 
    
     void Update()
@@ -28,30 +31,37 @@ public class TrainWagonScript : MonoBehaviour
         
         followSpeed = PlayerTrainScript.instance.speed;
 
-        if (trackIndex == GridManager.instance.Track.Count-wagonIndex)
+        /*if (trackIndex == GridManager.instance.Track.Count-wagonIndex)
         {
             trackIndex--;
-        } else
-            {
-               trackIndex = PlayerTrainScript.instance.trackIndex - wagonIndex;
-            }
+        } */
         
         if(GridManager.instance.Track[PlayerTrainScript.instance.trackIndex-1].type == TrackType.TunnelOut)
         {
-            transform.position = PlayerTrainScript.instance.transform.position; 
-            trackIndex = PlayerTrainScript.instance.trackIndex;                    
-            
+            transform.position = GridManager.instance.Track[PlayerTrainScript.instance.trackIndex-1].transform.position; 
+            trainTunelOut = true;                    
+            tunelCounter = PlayerTrainScript.instance.trackIndex;
+            GetComponent<Renderer>().enabled = false;
         }
         
-            /*  if(trackIndex == PlayerTrainScript.instance.trackIndex)
+        if(trainTunelOut)
+        {
+            int targetIndex = PlayerTrainScript.instance.trackIndex - tunelCounter;
+            if(targetIndex == wagonIndex)
             {
-                
+                trainTunelOut = false;
+                GetComponent<Renderer>().enabled = true;    
             }
-            else
+            Debug.Log("Counter");
+        }
+        else
+        {
+            trackIndex = PlayerTrainScript.instance.trackIndex - wagonIndex;
+
+            if (trackIndex == GridManager.instance.Track.Count-wagonIndex)
             {
-               trackIndex = PlayerTrainScript.instance.trackIndex - wagonIndex;
-            }*/
-            
+                trackIndex--;
+            } 
 
             Vector3 targetPosition = GridManager.instance.Track[trackIndex].transform.position;
 
@@ -65,11 +75,8 @@ public class TrainWagonScript : MonoBehaviour
             /*if (distance < 0.1f)
             {                
                 trackIndex++;
-            } */ 
-            
-           
- 
-        
+            }  */
+        }          
     } 
 
     public void SetTrain(Transform trainTransform)
@@ -79,7 +86,7 @@ public class TrainWagonScript : MonoBehaviour
 
     void OnDestroy()
     {
-        isFollowing = false;
+        //isFollowing = false;
         train = null;
     }
 

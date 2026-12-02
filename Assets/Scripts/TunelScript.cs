@@ -8,8 +8,7 @@ public class TunelScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void OnCollisionEnter2D(Collision2D col)
     {
-        Debug.Log(col.gameObject.name);
-
+        
         if(GridManager.instance.Track[PlayerTrainScript.instance.trackIndex].type == TrackType.TunnelIn)
         {       
                    
