@@ -53,5 +53,8 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Options
+    uniqueID: 2413201617
+    locked: 0
   m_RenderingLayers:
   - Default

@@ -11,6 +11,8 @@ public class GameController : MonoBehaviour
     [SerializeField] private GameObject winPanel;
     [SerializeField] private GameObject losePanel;
     [SerializeField] private GameObject gamePanel;
+
+    [SerializeField] private GameObject optionsPanel;
     [SerializeField] private TMP_Text playerDieselText;
 
     [SerializeField] private TMP_Text usedTrainTracksText;
@@ -86,6 +88,18 @@ public class GameController : MonoBehaviour
         ShopManager.instance.playerDiesel = ShopManager.instance.playerDiesel + ScoreManager.instance.levelReward;
         AudioManager.instance.PlaySFX("HAHAHA");
     }
+
+     public void OptionsScreen()
+    {
+        optionsPanel.SetActive(true);        
+    }
+
+    public void BackToGame()
+    {
+        optionsPanel.SetActive(false);        
+    }
+
+
 
     public void BackToMapScene()
     {
