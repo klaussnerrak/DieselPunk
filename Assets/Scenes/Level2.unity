@@ -326,7 +326,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 0}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -4569,6 +4569,7 @@ GameObject:
   - component: {fileID: 1047024492}
   - component: {fileID: 1047024495}
   - component: {fileID: 1047024496}
+  - component: {fileID: 1047024497}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -4718,6 +4719,20 @@ MonoBehaviour:
   timeResourceText: {fileID: 587686943}
   speedUpResourceText: {fileID: 1330984147}
   levelRewardText: {fileID: 414402779}
+--- !u!114 &1047024497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1047024491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b63f9fc370bd05b4397fe88481024467, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraManager
+  targetWorldWidth: 12
+  minOrthoSize: 3.375
 --- !u!1001 &1051503024
 PrefabInstance:
   m_ObjectHideFlags: 0
