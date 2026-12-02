@@ -16,10 +16,10 @@ public class AudioManager : MonoBehaviour
     public List <SoundClip> SoundTrack = new List <SoundClip>();
     public List <SoundClip> SoundEffects = new List <SoundClip>();
     
-    private bool playActive = true;
-    private bool SFXActive = true;
+    public bool playActive = true;
+    public bool SFXActive = true;
 
-    [SerializeField] private Slider btnVolume;
+    public float volume;
 
 
     void Awake()
@@ -28,6 +28,7 @@ public class AudioManager : MonoBehaviour
         {
             instance = this;
             DontDestroyOnLoad(this.gameObject);
+            volume = 80f;
         }
         else
         {
@@ -115,7 +116,7 @@ public class AudioManager : MonoBehaviour
     
     public void VolumeChange(float newVolume)
     {              
-        
+        volume = newVolume;
         musicChannel.volume = newVolume;
         SFXChannel.volume = newVolume;
     }      
