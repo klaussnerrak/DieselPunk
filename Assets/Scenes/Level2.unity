@@ -7755,7 +7755,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4087845163142055699, guid: b8acfa4478c16f541923d7647f9858d9, type: 3}
       propertyPath: m_TagString
-      value: FixObstacle
+      value: Permanent
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

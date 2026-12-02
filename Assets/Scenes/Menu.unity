@@ -2311,6 +2311,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1281917225}
   - component: {fileID: 1281917226}
+  - component: {fileID: 1281917227}
   m_Layer: 5
   m_Name: MusicToggle
   m_TagString: Untagged
@@ -2398,6 +2399,18 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 1
+--- !u!114 &1281917227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1281917224}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 550b00d2a97dde643aa875076950dba0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1322895686
 GameObject:
   m_ObjectHideFlags: 0
@@ -2483,6 +2496,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1352602942}
   - component: {fileID: 1352602943}
+  - component: {fileID: 1352602944}
   m_Layer: 5
   m_Name: SFXToggle
   m_TagString: Untagged
@@ -2570,6 +2584,18 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 1
+--- !u!114 &1352602944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1352602941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 368dfbd2953eb2c448b0f9a60f000693, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1373864700
 GameObject:
   m_ObjectHideFlags: 0
@@ -2671,6 +2697,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1443790033}
   - component: {fileID: 1443790034}
+  - component: {fileID: 1443790035}
   m_Layer: 5
   m_Name: VolumeSlider
   m_TagString: Untagged
@@ -2763,6 +2790,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1443790035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1443790032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cb9d6c51f1d54940be0c0681a0a4c9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1551169199
 GameObject:
   m_ObjectHideFlags: 0

@@ -85,7 +85,7 @@ public class AudioManager : MonoBehaviour
     }
 
     
-    public void ButtonMusicPressed()
+    public void ButtonMusicPressed(bool play)
     {        
         if(musicChannel.isPlaying)
         {
@@ -100,7 +100,7 @@ public class AudioManager : MonoBehaviour
     }
 
     
-     public void ButtonSFXPressed()
+     public void ButtonSFXPressed(bool play)
     {        
         if(SFXActive == true)
         {            
