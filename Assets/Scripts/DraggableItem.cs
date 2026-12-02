@@ -1,7 +1,10 @@
 
+using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using UnityEngine.EventSystems;
+
 
 public class DraggableItem : TrainTrack
 {
@@ -13,13 +16,18 @@ public class DraggableItem : TrainTrack
     private Tilemap tilemap;
     private Vector3 initialPosition;
     private Vector3 itemLastPosition;
-    private int trackIndex;
+    private int trackIndex = -1;
     private TrainTrackShop trainTrackShop;
+    private RectTransform deleteAreaRect;
+    private Canvas deleteAreaCanvas;
+    private Camera mainCamera;
+    private readonly List<RaycastResult> uiRaycastResults = new List<RaycastResult>();
 
 
 
     void Start()
     {
+        mainCamera = Camera.main;
         trainTrackShop = FindFirstObjectByType<TrainTrackShop>();
         targetGrid = FindFirstObjectByType<Grid>();
         GameObject tilemapObject = GameObject.Find("Tilemap");
@@ -37,6 +45,15 @@ public class DraggableItem : TrainTrack
 
         initialPosition = this.transform.position;
         itemLastPosition = transform.position;
+
+        GameObject deleteObj = GameObject.FindGameObjectWithTag("DeleteTrackArea");
+        if (deleteObj != null)
+        {
+            deleteAreaRect = deleteObj.GetComponent<RectTransform>();
+            deleteAreaCanvas = deleteObj.GetComponentInParent<Canvas>();
+        }
+
+
     }
 
     void Update()
@@ -51,6 +68,11 @@ public class DraggableItem : TrainTrack
 
     private void OnMouseDown()
     {
+        if (IsBlockedByUI())
+        {
+            return;
+        }
+
         //if (isTrainMoving) return;
         if (TrackLocked == false)
         {
@@ -66,18 +88,19 @@ public class DraggableItem : TrainTrack
         this.isDragging = false;
         if (!CheckTrackDeleteArea())
         {
-            //adiciona o objeto na lista do gridmanager
-            if (GridManager.instance.IsNewTrack(this))
+            if (SnapTileToGrid() && GridManager.instance.IsNewTrack(this))
             {
                 GridManager.instance.AddToTrackTiles(this);
                 trackIndex = GridManager.instance.TrackTiles.Count - 1;
             }
-            SnapTileToGrid();
         }
     }
 
     private void OnMouseOver()
     {
+        if (IsBlockedByUI())
+        { return; }
+        
         if (Input.GetMouseButtonDown(1) && !this.isDragging && !isTrainMoving)
         {
             RotateTrack();
@@ -103,16 +126,42 @@ public class DraggableItem : TrainTrack
 
     }
 
-    private Vector3 GetMouseWorldPosition()
+    private bool IsBlockedByUI()
     {
-        Vector3 mousePoint = Input.mousePosition;
-        mousePoint.z = Mathf.Abs(Camera.main.transform.position.z);
-        return Camera.main.ScreenToWorldPoint(mousePoint);
+        if (EventSystem.current == null) return false;
+
+        PointerEventData eventData = new PointerEventData(EventSystem.current)
+        {
+            position = Input.mousePosition
+        };
+        uiRaycastResults.Clear();
+        EventSystem.current.RaycastAll(eventData, uiRaycastResults);
+
+        foreach (RaycastResult result in uiRaycastResults)
+        {
+            if (result.gameObject.GetComponentInParent<TrainTrackShop>() == null)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
-    public void SnapTileToGrid()
+    private Vector3 GetMouseWorldPosition()
     {
-        if (targetGrid == null) return;
+        // Vector3 mousePoint = Input.mousePosition;
+        // mousePoint.z = Mathf.Abs(Camera.main.transform.position.z);
+        // return Camera.main.ScreenToWorldPoint(mousePoint);
+        if (mainCamera == null) mainCamera = Camera.main;
+        Vector3 mousePoint = Input.mousePosition;
+        mousePoint.z = Mathf.Abs(mainCamera.transform.position.z);
+        return mainCamera.ScreenToWorldPoint(mousePoint);
+    }
+
+    public bool SnapTileToGrid()
+    {
+        if (targetGrid == null) return false;
 
         Vector3Int cellPosition = targetGrid.WorldToCell(transform.position);
 
@@ -148,33 +197,61 @@ public class DraggableItem : TrainTrack
                 Destroy(gameObject, 1f);
             }
 
-            GridManager.instance.TrackTiles[trackIndex].transform.position = itemLastPosition;
+            if (trackIndex >= 0 && trackIndex < GridManager.instance.TrackTiles.Count)
+            {
+                GridManager.instance.TrackTiles[trackIndex].transform.position = itemLastPosition;
+            }
+            return true;
         }
         else
         {
             transform.position = itemLastPosition;
-        } 
+            return false;
+        }
     }
+
+    // private bool CheckTrackDeleteArea()
+    // {
+    //     Vector3 mousePosition = GetMouseWorldPosition();
+    //     foreach (Collider2D hit in Physics2D.OverlapPointAll(new Vector2(mousePosition.x, mousePosition.y)))
+    //     {
+    //         if (hit.CompareTag("DeleteTrackArea") && TrackLocked == false)
+    //         {
+    //             Debug.Log("Delete track area detected");
+
+    //             if (this.isBought == true)
+    //             {
+    //                 GridManager.instance.TrackTiles.Remove(this);
+    //                 GridManager.instance.Track.Remove(this);
+    //                 ShopManager.instance.SellTrack(this);
+    //                 Destroy(gameObject);
+    //                 return true;
+    //             }
+    //         }
+    //     }
+    //     return false;
+    // }
 
     private bool CheckTrackDeleteArea()
     {
-        Vector3 mousePosition = GetMouseWorldPosition();
-        foreach (Collider2D hit in Physics2D.OverlapPointAll(new Vector2(mousePosition.x, mousePosition.y)))
-        {
-            if (hit.CompareTag("DeleteTrackArea") && TrackLocked == false)
-            {
-                Debug.Log("Delete track area detected");
+        if (deleteAreaRect == null || TrackLocked) return false;
 
-                if (this.isBought == true)
-                {
-                    GridManager.instance.TrackTiles.Remove(this);
-                    GridManager.instance.Track.Remove(this);
-                    ShopManager.instance.SellTrack(this);
-                    Destroy(gameObject);
-                    return true;
-                }
+        Camera uiCam = (deleteAreaCanvas != null && deleteAreaCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            ? deleteAreaCanvas.worldCamera
+            : null;
+
+        if (RectTransformUtility.RectangleContainsScreenPoint(deleteAreaRect, Input.mousePosition, uiCam))
+        {
+            if (this.isBought)
+            {
+                GridManager.instance.TrackTiles.Remove(this);
+                GridManager.instance.Track.Remove(this);
+                ShopManager.instance.SellTrack(this);
+                Destroy(gameObject);
+                return true;
             }
         }
+
         return false;
     }
 
@@ -212,7 +289,7 @@ public class DraggableItem : TrainTrack
                 {
                     return true;
                 }
-                else*/ 
+                else*/
                 if (type == TrackType.Bomb) // && ShopManager.instance.playerDiesel >= this.dieselCost)
                 {
                     animator.SetBool("BombExplosion", true);
@@ -228,7 +305,7 @@ public class DraggableItem : TrainTrack
             }
             else if (hit.CompareTag("FixObstacle"))
             {
-                
+
                 if (type == TrackType.Bridge)
                 {
                     return true;
@@ -238,7 +315,7 @@ public class DraggableItem : TrainTrack
                     return false;
                 }
             }
-            else if(hit.CompareTag("Permanent"))
+            else if (hit.CompareTag("Permanent"))
             {
                 return false;
             }
