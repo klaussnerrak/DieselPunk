@@ -68,8 +68,8 @@ public class GameController : MonoBehaviour
     {
         gamePanel.SetActive(false);
         winPanel.SetActive(true);
-        ScoreManager.instance.CalculateScore();
         SetGameScore();
+        ScoreManager.instance.CalculateScore();
         RemoveTrainTracks();
         ShopManager.instance.playerDiesel = ShopManager.instance.playerDiesel + ScoreManager.instance.levelReward;
         levelIndex++;
@@ -113,7 +113,7 @@ public class GameController : MonoBehaviour
     {
         SceneManager.LoadScene("Scenes/Level1");
         ScoreManager.instance.ResetPlayerScore();
-        ShopManager.instance.playerDiesel = 80;
+        ShopManager.instance.playerDiesel = 90;
         
         levelIndex = 1;
     }
