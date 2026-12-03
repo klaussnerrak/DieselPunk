@@ -113,7 +113,7 @@ public class GameController : MonoBehaviour
     {
         SceneManager.LoadScene("Scenes/Level1");
         ScoreManager.instance.ResetPlayerScore();
-        ShopManager.instance.playerDiesel = 80;
+        ShopManager.instance.playerDiesel = 90;
         
         levelIndex = 1;
     }
