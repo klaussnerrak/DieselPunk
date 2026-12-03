@@ -298,7 +298,9 @@ MonoBehaviour:
     soundClip: {fileID: 8300000, guid: 386c393d20126ec4cb917a571100a921, type: 3}
   - soundName: BombExplosion
     soundClip: {fileID: 8300000, guid: e2ef52884a16cb140b9117d083bddbbb, type: 3}
-  btnVolume: {fileID: 1443790034}
+  playActive: 1
+  SFXActive: 1
+  volume: 0
 --- !u!4 &110511222
 Transform:
   m_ObjectHideFlags: 0
@@ -710,7 +712,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.136, y: 0.11159784}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 921.9999, y: -136.00005}
+  m_AnchoredPosition: {x: 921.9999, y: -136.00003}
   m_SizeDelta: {x: -463.48, y: -311}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &437587564
@@ -1079,6 +1081,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CameraManager
   targetWorldWidth: 12
   minOrthoSize: 3.375
+  fullHdAspect: 1.7777778
 --- !u!1 &536044166
 GameObject:
   m_ObjectHideFlags: 0
@@ -1502,9 +1505,9 @@ RectTransform:
   m_Father: {fileID: 2120252781}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -480, y: -270}
-  m_SizeDelta: {x: 960, y: 540}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 2210, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &704378337
 MonoBehaviour:
@@ -2622,7 +2625,7 @@ Transform:
   m_GameObject: {fileID: 1373864700}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -14400}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 160, y: 160, z: 160}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3402,7 +3405,7 @@ Transform:
   m_GameObject: {fileID: 2045596935}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -14400}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 160, y: 160, z: 160}
   m_ConstrainProportionsScale: 0
   m_Children: []
