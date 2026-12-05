@@ -181,7 +181,7 @@ public class PlayerTrainScript : MonoBehaviour
         }
         else
         {
-            Debug.Log(IsAtMapEnd);
+            //Debug.Log(IsAtMapEnd);
             IsAtMapEnd = true;
             AirStrikeSpawner.instance.StopAirstrike();
             GameController.instance.LoseCondition();            

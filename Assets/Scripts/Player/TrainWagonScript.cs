@@ -21,7 +21,7 @@ public class TrainWagonScript : MonoBehaviour
         {
             //isFollowing = false;
             
-            Debug.Log("Destroy");
+            //Debug.Log("Destroy");
             Destroy(gameObject);
         }
         
@@ -52,7 +52,7 @@ public class TrainWagonScript : MonoBehaviour
                 trainTunelOut = false;
                 GetComponent<Renderer>().enabled = true;    
             }
-            Debug.Log("Counter");
+            //Debug.Log("Counter");
         }
         else
         {

@@ -51,7 +51,7 @@ public class TutorialScript : MonoBehaviour
             //ForwardButton.gameObject.SetActive(false);
             BackToMap();
         }
-        Debug.Log(page);
+        //Debug.Log(page);
         IniciarSequencia();
         DisablePanels();
         tutorials[page -1].SetActive(true);

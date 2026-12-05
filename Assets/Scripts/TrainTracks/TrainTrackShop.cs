@@ -32,9 +32,9 @@ public class TrainTrackShop : MonoBehaviour
             return;
         }
 
-        Debug.Log("bought item");
+        //Debug.Log("bought item");
 
-        Debug.Log("trackStorePosition: " + trackStorePosition);
+        //Debug.Log("trackStorePosition: " + trackStorePosition);
         TrainTrack track = selectedItem.GetComponent<TrainTrack>();
         SpecialTrack specialTrack = selectedItem.GetComponent<SpecialTrack>();
 
@@ -61,7 +61,7 @@ public class TrainTrackShop : MonoBehaviour
             {
                 // track.transform.position = trackStorePosition;
                 ActivatePopUpWarning();
-                Debug.Log("Not enough diesel");
+                //Debug.Log("Not enough diesel");
 
 
             }
@@ -85,12 +85,12 @@ public class TrainTrackShop : MonoBehaviour
             else
             {
                 ActivatePopUpWarning();
-                Debug.Log("Can't use special resource - not enough diesel");
+                //Debug.Log("Can't use special resource - not enough diesel");
             }
         }
         else
         {
-            Debug.Log("Selected item has no Track or SpecialTrack component");
+            //Debug.Log("Selected item has no Track or SpecialTrack component");
         }
     }
 
