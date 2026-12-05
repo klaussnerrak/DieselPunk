@@ -25,6 +25,9 @@ public class GameController : MonoBehaviour
 
     public static int levelIndex = 1;
 
+    private int sceneIndex = 1;
+    private int dieselStart = 0;
+
     void Awake()
     {
         instance = this;
@@ -54,6 +57,8 @@ public class GameController : MonoBehaviour
         if (ScoreManager.instance != null)
         {
             ScoreManager.instance.ResetPlayerScore();
+            dieselStart = ShopManager.instance.playerDiesel;
+            sceneIndex = SceneManager.GetActiveScene().buildIndex;
         }
     }
 
@@ -72,18 +77,32 @@ public class GameController : MonoBehaviour
         ScoreManager.instance.CalculateScore();
         RemoveTrainTracks();
         ShopManager.instance.playerDiesel = ShopManager.instance.playerDiesel + ScoreManager.instance.levelReward;
-        levelIndex++;
+        //levelIndex++;
         AudioManager.instance.PlaySFX("Supla");
         ShopManager.instance.SetShopAmount();
+        
+        if(sceneIndex == levelIndex+1)
+        {
+            levelIndex ++;
+        }
+        
+        if(sceneIndex == 6)
+        {
+            
+            TMP_Text totalDiesel = playerDieselText.transform.Find("TotalDiesel").GetComponent<TMP_Text>();
+            totalDiesel.text = playerDieselText.text;
+            totalDiesel.gameObject.SetActive(true);
+            
+        }
     }
 
     public void LoseCondition()
     {
         //Debug.Log("Lose");
         gamePanel.SetActive(false);
-        losePanel.SetActive(true); 
-        ScoreManager.instance.CalculateScore();
-        SetGameScore();
+        losePanel.SetActive(true);
+        SetGameScore(); 
+        ScoreManager.instance.CalculateScore();        
         RemoveTrainTracks(); 
         ShopManager.instance.playerDiesel = ShopManager.instance.playerDiesel + ScoreManager.instance.levelReward;
         AudioManager.instance.PlaySFX("HAHAHA");
@@ -101,20 +120,30 @@ public class GameController : MonoBehaviour
 
 
 
-    public void BackToMapScene()
-    {
-        Debug.Log("Quit");
+    public void BackToMapScene()    {
+       
         SceneManager.LoadScene("Scenes/MapScene");
-        AudioManager.instance.PlayMusic("MapMusic");
+        AudioManager.instance.PlayMusic("MapMusic");   
+       //ShopManager.instance.playerDiesel = dieselStart;   
 
 
     }
     public void RestartScene()
     {
-        SceneManager.LoadScene("Scenes/Level1");
-        ScoreManager.instance.ResetPlayerScore();
-        ShopManager.instance.playerDiesel = 90;
         
+
+        SceneManager.LoadScene("Scenes/MapScene");
+        AudioManager.instance.PlayMusic("MapMusic");
+        ScoreManager.instance.ResetPlayerScore();
+        ShopManager.instance.playerDiesel = dieselStart;
+    }
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene("Scenes/MapScene");
+        AudioManager.instance.PlayMusic("MapMusic");
+        ScoreManager.instance.ResetPlayerScore();
+        ShopManager.instance.playerDiesel = 90;                
         levelIndex = 1;
     }
 
