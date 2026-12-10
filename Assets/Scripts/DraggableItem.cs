@@ -194,6 +194,8 @@ public class DraggableItem : TrainTrack
 
             if (this.type == TrackType.Bomb)
             {
+                animator.SetBool("BombExplosion", true);
+                AudioManager.instance.PlaySFX("BombExplosion");
                 Destroy(gameObject, 1f);
             }
 
@@ -319,13 +321,14 @@ public class DraggableItem : TrainTrack
             {
                 return false;
             }
-        }
-
-        return true;
-    }
-
-    /*public void StopAnimation()
-    {
-        Destroy(gameObject);
-    }*/
+            else if(hit.CompareTag("CollectableResource"))
+            {                
+                if (type == TrackType.Bomb)
+                {
+                    return false;
+                }
+            }
+        }    
+        return true;        
+    }    
 }

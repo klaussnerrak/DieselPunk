@@ -2278,7 +2278,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1649608081743027469, guid: 3aa2d42156a77c44b86eb1676f0c0da8, type: 3}
       propertyPath: m_TagString
-      value: CollectableResource2
+      value: CollectableResource
       objectReference: {fileID: 0}
     - target: {fileID: 4037924019407604484, guid: 3aa2d42156a77c44b86eb1676f0c0da8, type: 3}
       propertyPath: trainWagonPrefab
