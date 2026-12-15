@@ -104,11 +104,11 @@ public class TutorialScript : MonoBehaviour
 
                 case  5:
                     pageText.text = "Para conseguir mais combustível, colete os recursos do mapa."+
-                                    " Alguns recursos podem estar escondidos ";
+                                    " Alguns recursos podem estar escondidos. ";
                     break;
 
                 case  6:
-                    pageText.text = "A bomba pode destruir alguns obstáculos, mas nem todos";
+                    pageText.text = "A bomba pode destruir alguns obstáculos, mas nem todos.";
                     break;
 
                 case  7:
@@ -122,15 +122,15 @@ public class TutorialScript : MonoBehaviour
 
                 case  9:
                     pageText.text = " Para iniciar aperte o Play ou espere o tempo inicial zerar."+
-                                    " Ao som do apito começa a contagem regressiva para chegar a Estação";                                    
+                                    " Ao som do apito começa a contagem regressiva para chegar à Estação.";                                    
                     break;
 
                 case  10:
-                    pageText.text = "Ficou sem combustível? Você pode vender o trilho de volta a loja.";
+                    pageText.text = "Ficou sem combustível? Você pode vender o trilho de volta à loja.";
                     break;   
 
                 case  11:
-                    pageText.text = "Bom jogo e Boa Sorte!.";
+                    pageText.text = "Bom jogo e Boa Sorte!";
                     break;                                                   
 
                 case 0:
