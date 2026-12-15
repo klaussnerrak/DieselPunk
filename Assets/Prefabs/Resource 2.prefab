@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5758533049124121074}
   m_Layer: 5
   m_Name: Resource 2
-  m_TagString: CollectableResource
+  m_TagString: CollectableResource2
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -107,7 +107,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceScript
   dieselPoints: 50
   trainWagonPrefab: {fileID: 2244183613097415529, guid: f45cb6c8db721a349b5fec8ffab1d7a4, type: 3}
-  wagonSpawnDistance: 1
 --- !u!61 &5758533049124121074
 BoxCollider2D:
   m_ObjectHideFlags: 0
